@@ -1,0 +1,33 @@
+services:
+  legacy-payment:
+    build: .
+    command: uvicorn services.legacy_payment_service.main:app --host 0.0.0.0 --port 8001
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  modern-payment:
+    build: .
+    command: uvicorn services.modern_payment_service.main:app --host 0.0.0.0 --port 8002
+    ports:
+      - "8002:8002"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  fintestai:
+    build: .
+    depends_on:
+      legacy-payment:
+        condition: service_healthy
+      modern-payment:
+        condition: service_healthy
+    command: fintestai run --legacy-url http://legacy-payment:8001 --modern-url http://modern-payment:8002 --output-dir /app/reports
+    volumes:
+      - ./reports:/app/reports

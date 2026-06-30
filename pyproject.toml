@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fintestai"
+version = "0.1.0"
+description = "AI-assisted regression, contract, resilience, and load testing for payment modernization."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Tarun Krishna Dodda" }]
+dependencies = [
+  "fastapi>=0.111.0",
+  "uvicorn[standard]>=0.30.0",
+  "httpx>=0.27.0",
+  "pydantic>=2.7.0",
+  "typer>=0.12.0",
+  "rich>=13.7.0",
+  "jinja2>=3.1.4"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+  "pytest-asyncio>=0.23.0",
+  "ruff>=0.5.0",
+  "mypy>=1.10.0"
+]
+
+[project.scripts]
+fintestai = "fintestai.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fintestai*", "services*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true

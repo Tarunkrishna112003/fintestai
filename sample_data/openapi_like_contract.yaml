@@ -1,0 +1,17 @@
+payment_endpoint:
+  method: POST
+  path: /payments
+  required_fields:
+    - transaction_id
+    - amount
+    - currency
+    - debtor_account
+    - creditor_account
+    - creditor_name
+    - creditor_country
+    - rail
+  compared_response_fields:
+    - status
+    - reason_code
+    - risk_score
+    - normalized_amount_usd

@@ -1,0 +1,164 @@
+[
+{
+  "name": "golden_path_fedwire",
+  "category": "regression",
+  "request": {
+    "transaction_id": "TXN-BASE-0001",
+    "amount": 1250.75,
+    "currency": "USD",
+    "debtor_account": "US1234567890",
+    "creditor_account": "US9988776655",
+    "creditor_name": "Acme Supplies LLC",
+    "creditor_country": "US",
+    "rail": "FEDWIRE",
+    "reference": "Invoice 2026-042"
+  },
+  "expected_status": "ACCEPTED",
+  "expected_reason_code": "OK",
+  "notes": "Baseline valid domestic wire transfer."
+},
+{
+  "name": "same_account_rejected",
+  "category": "validation",
+  "request": {
+    "transaction_id": "TXN-SAME-ACCOUNT-REJECTED",
+    "amount": 1250.75,
+    "currency": "USD",
+    "debtor_account": "US1234567890",
+    "creditor_account": "US1234567890",
+    "creditor_name": "Acme Supplies LLC",
+    "creditor_country": "US",
+    "rail": "FEDWIRE",
+    "reference": "Invoice 2026-042"
+  },
+  "expected_status": null,
+  "expected_reason_code": null,
+  "notes": ""
+},
+{
+  "name": "unsupported_currency_rejected",
+  "category": "validation",
+  "request": {
+    "transaction_id": "TXN-UNSUPPORTED-CURRENCY-REJECTED",
+    "amount": 1250.75,
+    "currency": "XYZ",
+    "debtor_account": "US1234567890",
+    "creditor_account": "US9988776655",
+    "creditor_name": "Acme Supplies LLC",
+    "creditor_country": "US",
+    "rail": "FEDWIRE",
+    "reference": "Invoice 2026-042"
+  },
+  "expected_status": null,
+  "expected_reason_code": null,
+  "notes": ""
+},
+{
+  "name": "ach_limit_pending_review",
+  "category": "limits",
+  "request": {
+    "transaction_id": "TXN-ACH-LIMIT-PENDING-REVIEW",
+    "amount": 250000.0,
+    "currency": "USD",
+    "debtor_account": "US1234567890",
+    "creditor_account": "US9988776655",
+    "creditor_name": "Acme Supplies LLC",
+    "creditor_country": "US",
+    "rail": "ACH",
+    "reference": "Invoice 2026-042"
+  },
+  "expected_status": null,
+  "expected_reason_code": null,
+  "notes": ""
+},
+{
+  "name": "sanctioned_country_pending_review",
+  "category": "aml_sanctions",
+  "request": {
+    "transaction_id": "TXN-SANCTIONED-COUNTRY-PENDING-REVIEW",
+    "amount": 1250.75,
+    "currency": "USD",
+    "debtor_account": "US1234567890",
+    "creditor_account": "US9988776655",
+    "creditor_name": "Acme Supplies LLC",
+    "creditor_country": "IR",
+    "rail": "FEDWIRE",
+    "reference": "Invoice 2026-042"
+  },
+  "expected_status": null,
+  "expected_reason_code": null,
+  "notes": ""
+},
+{
+  "name": "high_risk_reference_pending_review",
+  "category": "aml_sanctions",
+  "request": {
+    "transaction_id": "TXN-HIGH-RISK-REFERENCE-PENDING-REVIEW",
+    "amount": 1250.75,
+    "currency": "USD",
+    "debtor_account": "US1234567890",
+    "creditor_account": "US9988776655",
+    "creditor_name": "Acme Supplies LLC",
+    "creditor_country": "US",
+    "rail": "FEDWIRE",
+    "reference": "Possible sanctioned party review"
+  },
+  "expected_status": null,
+  "expected_reason_code": null,
+  "notes": ""
+},
+{
+  "name": "swift_large_amount_review",
+  "category": "limits",
+  "request": {
+    "transaction_id": "TXN-SWIFT-LARGE-AMOUNT-REVIEW",
+    "amount": 3500000.0,
+    "currency": "USD",
+    "debtor_account": "US1234567890",
+    "creditor_account": "US9988776655",
+    "creditor_name": "Acme Supplies LLC",
+    "creditor_country": "US",
+    "rail": "SWIFT",
+    "reference": "Invoice 2026-042"
+  },
+  "expected_status": null,
+  "expected_reason_code": null,
+  "notes": ""
+},
+{
+  "name": "eur_fx_normalization",
+  "category": "currency",
+  "request": {
+    "transaction_id": "TXN-EUR-FX-NORMALIZATION",
+    "amount": 10000.0,
+    "currency": "EUR",
+    "debtor_account": "US1234567890",
+    "creditor_account": "US9988776655",
+    "creditor_name": "Acme Supplies LLC",
+    "creditor_country": "US",
+    "rail": "FEDWIRE",
+    "reference": "Invoice 2026-042"
+  },
+  "expected_status": null,
+  "expected_reason_code": null,
+  "notes": ""
+},
+{
+  "name": "chips_valid_high_value",
+  "category": "rail_behavior",
+  "request": {
+    "transaction_id": "TXN-CHIPS-VALID-HIGH-VALUE",
+    "amount": 750000.0,
+    "currency": "USD",
+    "debtor_account": "US1234567890",
+    "creditor_account": "US9988776655",
+    "creditor_name": "Acme Supplies LLC",
+    "creditor_country": "US",
+    "rail": "CHIPS",
+    "reference": "Invoice 2026-042"
+  },
+  "expected_status": null,
+  "expected_reason_code": null,
+  "notes": ""
+}
+]
